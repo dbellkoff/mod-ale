@@ -116,7 +116,14 @@ bool ALE::OnGossipHello(Player* pPlayer, Creature* pCreature)
 bool ALE::OnGossipSelect(Player* pPlayer, Creature* pCreature, uint32 sender, uint32 action)
 {
     START_HOOK_WITH_RETVAL(CreatureGossipBindings, GOSSIP_EVENT_ON_SELECT, pCreature->GetEntry(), false);
-    auto originalMenu = *pPlayer->PlayerTalkClass;
+    // NOTE: PlayerMenu holds a std::mutex and is neither copyable nor assignable.
+    // Save/restore only the visible menu state (GossipMenu + QuestMenu are copyable).
+    // Dynamic-text fields (_dynamicTextId/GUID/text) are private and guarded by that mutex,
+    // so they are intentionally NOT restored here: on !preventDefault they stay cleared
+    // instead of restored. No client-visible difference: the next SendGossipMenu() resets
+    // dynamic state when title/guid mismatch, and a gossip close sends no text at all.
+    GossipMenu savedGossip = pPlayer->PlayerTalkClass->GetGossipMenu();
+    QuestMenu savedQuest = pPlayer->PlayerTalkClass->GetQuestMenu();
     pPlayer->PlayerTalkClass->ClearMenus();
     Push(pPlayer);
     Push(pCreature);
@@ -124,7 +131,8 @@ bool ALE::OnGossipSelect(Player* pPlayer, Creature* pCreature, uint32 sender, ui
     Push(action);
     auto preventDefault = CallAllFunctionsBool(CreatureGossipBindings, key, true);
     if (!preventDefault) {
-        *pPlayer->PlayerTalkClass = originalMenu;
+        pPlayer->PlayerTalkClass->GetGossipMenu() = savedGossip;
+        pPlayer->PlayerTalkClass->GetQuestMenu() = savedQuest;
     }
     return preventDefault;
 }
@@ -132,7 +140,9 @@ bool ALE::OnGossipSelect(Player* pPlayer, Creature* pCreature, uint32 sender, ui
 bool ALE::OnGossipSelectCode(Player* pPlayer, Creature* pCreature, uint32 sender, uint32 action, const char* code)
 {
     START_HOOK_WITH_RETVAL(CreatureGossipBindings, GOSSIP_EVENT_ON_SELECT, pCreature->GetEntry(), false);
-    auto originalMenu = *pPlayer->PlayerTalkClass;
+    // Same as OnGossipSelect: copy only menu state, never the mutex-owning PlayerMenu.
+    GossipMenu savedGossip = pPlayer->PlayerTalkClass->GetGossipMenu();
+    QuestMenu savedQuest = pPlayer->PlayerTalkClass->GetQuestMenu();
     pPlayer->PlayerTalkClass->ClearMenus();
     Push(pPlayer);
     Push(pCreature);
@@ -141,7 +151,8 @@ bool ALE::OnGossipSelectCode(Player* pPlayer, Creature* pCreature, uint32 sender
     Push(code);
     auto preventDefault = CallAllFunctionsBool(CreatureGossipBindings, key, true);
     if (!preventDefault) {
-        *pPlayer->PlayerTalkClass = originalMenu;
+        pPlayer->PlayerTalkClass->GetGossipMenu() = savedGossip;
+        pPlayer->PlayerTalkClass->GetQuestMenu() = savedQuest;
     }
     return preventDefault;
 }
