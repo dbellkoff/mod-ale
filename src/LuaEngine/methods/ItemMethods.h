@@ -7,6 +7,9 @@
 #ifndef ITEMMETHODS_H
 #define ITEMMETHODS_H
 
+#include "LocalLevelScaling.h"
+#include "AscensionNativeItemScaling.h"
+
 /***
  * Represents an instance of an item in the game world.
  *
