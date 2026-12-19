@@ -36,6 +36,8 @@ extern "C"
 #include "ALEQueryMethods.h"
 #include "AuraMethods.h"
 #include "ItemMethods.h"
+#include "LocalLevelScaling.h"
+#include "AscensionNativeItemScaling.h"
 #include "WorldPacketMethods.h"
 #include "SpellMethods.h"
 #include "QuestMethods.h"
@@ -1332,6 +1334,12 @@ ALERegister<Item> ItemMethods[] =
     { "GetItemLevel", &LuaItem::GetItemLevel },
     { "GetRequiredLevel", &LuaItem::GetRequiredLevel },
     { "GetStatsCount", &LuaItem::GetStatsCount },
+    { "GetScaledStatType", &LuaItem::GetScaledStatType },
+    { "GetScaledStatValue", &LuaItem::GetScaledStatValue },
+    { "GetScaledItemLevel", &LuaItem::GetScaledItemLevel },
+    { "GetScaledRequiredLevel", &LuaItem::GetScaledRequiredLevel },
+    { "GetScaledArmor", &LuaItem::GetScaledArmor },
+    { "GetInstanceLevel", &LuaItem::GetInstanceLevel },
     { "GetRandomProperty", &LuaItem::GetRandomProperty },
     { "GetRandomSuffix", &LuaItem::GetRandomSuffix },
     { "GetItemSet", &LuaItem::GetItemSet },
@@ -1392,6 +1400,9 @@ ALERegister<ItemTemplate> ItemTemplateMethods[] =
     { "GetAllowableRace", &LuaItemTemplate::GetAllowableRace },
     { "GetItemLevel", &LuaItemTemplate::GetItemLevel },
     { "GetRequiredLevel", &LuaItemTemplate::GetRequiredLevel },
+    { "GetStatType", &LuaItemTemplate::GetStatType },
+    { "GetStatValue", &LuaItemTemplate::GetStatValue },
+    { "GetArmor", &LuaItemTemplate::GetArmor },
     { "GetIcon", &LuaItemTemplate::GetIcon },
     { NULL, NULL }
 };

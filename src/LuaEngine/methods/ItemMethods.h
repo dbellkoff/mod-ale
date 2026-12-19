@@ -572,6 +572,102 @@ namespace LuaItem
     }
 
     /**
+     * Returns the stat type of the scaled (instance-level) [ItemTemplate] for this [Item] at the given stat index.
+     * Index i is 0-based over ItemStat[MAX_ITEM_PROTO_STATS]; out of range returns 0.
+     *
+     * @param uint32 statIndex : the stat index specified (0-based)
+     * @return uint32 statType
+     */
+    int GetScaledStatType(lua_State* L, Item* item)
+    {
+        int32 statIndex = ALE::CHECKVAL<int32>(L, 2);
+
+        uint32 statType = 0;
+        if (ItemTemplate const* scaled = LocalLevelScaling::InstanceTemplateFor(item, item->GetTemplate()))
+            if (statIndex >= 0 && statIndex < MAX_ITEM_PROTO_STATS)
+                statType = scaled->ItemStat[statIndex].ItemStatType;
+
+        ALE::Push(L, statType);
+        return 1;
+    }
+
+    /**
+     * Returns the stat value of the scaled (instance-level) [ItemTemplate] for this [Item] at the given stat index.
+     * Index i is 0-based over ItemStat[MAX_ITEM_PROTO_STATS]; out of range returns 0.
+     *
+     * @param uint32 statIndex : the stat index specified (0-based)
+     * @return int32 statValue
+     */
+    int GetScaledStatValue(lua_State* L, Item* item)
+    {
+        int32 statIndex = ALE::CHECKVAL<int32>(L, 2);
+
+        int32 statValue = 0;
+        if (ItemTemplate const* scaled = LocalLevelScaling::InstanceTemplateFor(item, item->GetTemplate()))
+            if (statIndex >= 0 && statIndex < MAX_ITEM_PROTO_STATS)
+                statValue = scaled->ItemStat[statIndex].ItemStatValue;
+
+        ALE::Push(L, statValue);
+        return 1;
+    }
+
+    /**
+     * Returns the item level of the scaled (instance-level) [ItemTemplate] for this [Item]
+     *
+     * @return uint32 scaledItemLevel
+     */
+    int GetScaledItemLevel(lua_State* L, Item* item)
+    {
+        uint32 scaledItemLevel = 0;
+        if (ItemTemplate const* scaled = LocalLevelScaling::InstanceTemplateFor(item, item->GetTemplate()))
+            scaledItemLevel = scaled->ItemLevel;
+
+        ALE::Push(L, scaledItemLevel);
+        return 1;
+    }
+
+    /**
+     * Returns the minimum level required to use this [Item], from the scaled (instance-level) [ItemTemplate]
+     *
+     * @return uint32 scaledRequiredLevel
+     */
+    int GetScaledRequiredLevel(lua_State* L, Item* item)
+    {
+        uint32 scaledRequiredLevel = 0;
+        if (ItemTemplate const* scaled = LocalLevelScaling::InstanceTemplateFor(item, item->GetTemplate()))
+            scaledRequiredLevel = scaled->RequiredLevel;
+
+        ALE::Push(L, scaledRequiredLevel);
+        return 1;
+    }
+
+    /**
+     * Returns the armor of the scaled (instance-level) [ItemTemplate] for this [Item]
+     *
+     * @return uint32 scaledArmor
+     */
+    int GetScaledArmor(lua_State* L, Item* item)
+    {
+        uint32 scaledArmor = 0;
+        if (ItemTemplate const* scaled = LocalLevelScaling::InstanceTemplateFor(item, item->GetTemplate()))
+            scaledArmor = scaled->Armor;
+
+        ALE::Push(L, scaledArmor);
+        return 1;
+    }
+
+    /**
+     * Returns the instance level this [Item] was scaled to (0 if the item has no instance level)
+     *
+     * @return uint32 instanceLevel
+     */
+    int GetInstanceLevel(lua_State* L, Item* item)
+    {
+        ALE::Push(L, static_cast<uint32>(NativeItemScaling::InstanceLevel(item)));
+        return 1;
+    }
+
+    /**
      * Returns the random property ID of this [Item]
      *
      * @return uint32 randomPropertyId

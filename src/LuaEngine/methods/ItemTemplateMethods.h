@@ -205,6 +205,55 @@ namespace LuaItemTemplate
     }
 
     /**
+     * Returns the stat type of this [ItemTemplate] at the given stat index.
+     * Index i is 0-based over ItemStat[MAX_ITEM_PROTO_STATS]; out of range returns 0.
+     *
+     * @param uint32 statIndex : the stat index specified (0-based)
+     * @return uint32 statType
+     */
+    int GetStatType(lua_State* L, ItemTemplate* itemTemplate)
+    {
+        int32 statIndex = ALE::CHECKVAL<int32>(L, 2);
+
+        uint32 statType = 0;
+        if (statIndex >= 0 && statIndex < MAX_ITEM_PROTO_STATS)
+            statType = itemTemplate->ItemStat[statIndex].ItemStatType;
+
+        ALE::Push(L, statType);
+        return 1;
+    }
+
+    /**
+     * Returns the stat value of this [ItemTemplate] at the given stat index.
+     * Index i is 0-based over ItemStat[MAX_ITEM_PROTO_STATS]; out of range returns 0.
+     *
+     * @param uint32 statIndex : the stat index specified (0-based)
+     * @return int32 statValue
+     */
+    int GetStatValue(lua_State* L, ItemTemplate* itemTemplate)
+    {
+        int32 statIndex = ALE::CHECKVAL<int32>(L, 2);
+
+        int32 statValue = 0;
+        if (statIndex >= 0 && statIndex < MAX_ITEM_PROTO_STATS)
+            statValue = itemTemplate->ItemStat[statIndex].ItemStatValue;
+
+        ALE::Push(L, statValue);
+        return 1;
+    }
+
+    /**
+     * Returns the armor of this [ItemTemplate].
+     *
+     * @return uint32 armor
+     */
+    int GetArmor(lua_State* L, ItemTemplate* itemTemplate)
+    {
+        ALE::Push(L, itemTemplate->Armor);
+        return 1;
+    }
+
+    /**
      * Returns the icon is used by this [ItemTemplate].
      * 
      * @return string itemIcon
