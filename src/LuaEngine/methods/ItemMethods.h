@@ -675,6 +675,71 @@ namespace LuaItem
      *
      * @return uint32 randomPropertyId
      */
+    /**
+     * Returns the spell ID (stat type for ITEM_ENCHANTMENT_TYPE_STAT) of the
+     * enchantment in the given slot at the given effect index.
+     * Used by attune snapshot capture to read random-suffix/property stats
+     * (PROP slots 7..11) resolved by the core tooltip path. Out of range: 0.
+     *
+     * @param uint32 enchantSlot : the enchant slot specified (0-11)
+     * @param uint32 effectIndex : 0-based over MAX_SPELL_ITEM_ENCHANTMENT_EFFECTS
+     * @return uint32 statType (enchant spellid)
+     */
+    int GetEnchantStatType(lua_State* L, Item* item)
+    {
+        uint32 enchant_slot = ALE::CHECKVAL<uint32>(L, 2);
+        int32 effectIndex = ALE::CHECKVAL<int32>(L, 3);
+        uint32 statType = 0;
+        if (enchant_slot < MAX_ENCHANTMENT_SLOT && effectIndex >= 0 && effectIndex < MAX_SPELL_ITEM_ENCHANTMENT_EFFECTS)
+            if (SpellItemEnchantmentEntry const* enchantInfo = sSpellItemEnchantmentStore.LookupEntry(item->GetEnchantmentId(EnchantmentSlot(enchant_slot))))
+                if (enchantInfo->type[effectIndex] == ITEM_ENCHANTMENT_TYPE_STAT)
+                    statType = enchantInfo->spellid[effectIndex];
+        ALE::Push(L, statType);
+        return 1;
+    }
+
+    /**
+     * Returns the stat value of the enchantment in the given slot at the
+     * given effect index (affix/suffix amount as applied by the core).
+     * Out of range or non-STAT effect: 0.
+     *
+     * @param uint32 enchantSlot : the enchant slot specified (0-11)
+     * @param uint32 effectIndex : 0-based over MAX_SPELL_ITEM_ENCHANTMENT_EFFECTS
+     * @return int32 statValue
+     */
+    int GetEnchantStatValue(lua_State* L, Item* item)
+    {
+        uint32 enchant_slot = ALE::CHECKVAL<uint32>(L, 2);
+        int32 effectIndex = ALE::CHECKVAL<int32>(L, 3);
+        int32 statValue = 0;
+        if (enchant_slot < MAX_ENCHANTMENT_SLOT && effectIndex >= 0 && effectIndex < MAX_SPELL_ITEM_ENCHANTMENT_EFFECTS)
+            if (SpellItemEnchantmentEntry const* enchantInfo = sSpellItemEnchantmentStore.LookupEntry(item->GetEnchantmentId(EnchantmentSlot(enchant_slot))))
+                if (enchantInfo->type[effectIndex] == ITEM_ENCHANTMENT_TYPE_STAT)
+                    statValue = int32(enchantInfo->amount[effectIndex]);
+        ALE::Push(L, statValue);
+        return 1;
+    }
+
+    /**
+     * Returns the type of the enchantment effect in the given slot at the
+     * given effect index (ITEM_ENCHANTMENT_TYPE_*). Out of range: 0.
+     *
+     * @param uint32 enchantSlot : the enchant slot specified (0-11)
+     * @param uint32 effectIndex : 0-based over MAX_SPELL_ITEM_ENCHANTMENT_EFFECTS
+     * @return uint32 effectType
+     */
+    int GetEnchantEffectType(lua_State* L, Item* item)
+    {
+        uint32 enchant_slot = ALE::CHECKVAL<uint32>(L, 2);
+        int32 effectIndex = ALE::CHECKVAL<int32>(L, 3);
+        uint32 effectType = 0;
+        if (enchant_slot < MAX_ENCHANTMENT_SLOT && effectIndex >= 0 && effectIndex < MAX_SPELL_ITEM_ENCHANTMENT_EFFECTS)
+            if (SpellItemEnchantmentEntry const* enchantInfo = sSpellItemEnchantmentStore.LookupEntry(item->GetEnchantmentId(EnchantmentSlot(enchant_slot))))
+                effectType = enchantInfo->type[effectIndex];
+        ALE::Push(L, effectType);
+        return 1;
+    }
+
     int GetRandomProperty(lua_State* L, Item* item)
     {
         ALE::Push(L, item->GetTemplate()->RandomProperty);
