@@ -254,7 +254,7 @@ namespace LuaItemTemplate
     }
 
     /**
-     * Returns the icon is used by this [ItemTemplate].
+     * Returns the icon is used by this [ItemTemplate]. 
      * 
      * @return string itemIcon
      */
@@ -266,6 +266,39 @@ namespace LuaItemTemplate
         const char* icon = displayInfo->inventoryIcon;
 
         ALE::Push(L, icon);
+        return 1;
+    }
+
+    /**
+     * Returns the random property id of this [ItemTemplate].
+     *
+     * @return int32 randomPropertyId
+     */
+    int GetRandomProperty(lua_State* L, ItemTemplate* itemTemplate)
+    {
+        ALE::Push(L, itemTemplate->RandomProperty);
+        return 1;
+    }
+
+    /**
+     * Returns the random suffix id of this [ItemTemplate].
+     *
+     * @return int32 randomSuffixId
+     */
+    int GetRandomSuffix(lua_State* L, ItemTemplate* itemTemplate)
+    {
+        ALE::Push(L, itemTemplate->RandomSuffix);
+        return 1;
+    }
+
+    /**
+     * Returns the scaling stat distribution id of this [ItemTemplate].
+     *
+     * @return uint32 scalingStatDistributionId
+     */
+    int GetScalingStatDistribution(lua_State* L, ItemTemplate* itemTemplate)
+    {
+        ALE::Push(L, itemTemplate->ScalingStatDistribution);
         return 1;
     }
 }

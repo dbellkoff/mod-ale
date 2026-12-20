@@ -1409,6 +1409,9 @@ ALERegister<ItemTemplate> ItemTemplateMethods[] =
     { "GetRequiredLevel", &LuaItemTemplate::GetRequiredLevel },
     { "GetStatType", &LuaItemTemplate::GetStatType },
     { "GetStatValue", &LuaItemTemplate::GetStatValue },
+    { "GetRandomProperty", &LuaItemTemplate::GetRandomProperty },
+    { "GetRandomSuffix", &LuaItemTemplate::GetRandomSuffix },
+    { "GetScalingStatDistribution", &LuaItemTemplate::GetScalingStatDistribution },
     { "GetArmor", &LuaItemTemplate::GetArmor },
     { "GetIcon", &LuaItemTemplate::GetIcon },
     { NULL, NULL }
