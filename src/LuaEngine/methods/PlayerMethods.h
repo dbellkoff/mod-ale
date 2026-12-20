@@ -4034,6 +4034,66 @@ namespace LuaPlayer
         return 0;
     }
 
+    /**
+     * The [Player] applies/removes a mana-regeneration bonus (attune 43).
+     *
+     * @param int value : The mana regeneration value to apply
+     * @param bool apply = false : Whether the value should be applied or removed
+     */
+    int ApplyManaRegen(lua_State* L, Player* player)
+    {
+        int value  = ALE::CHECKVAL<int>(L, 2);
+        bool apply = ALE::CHECKVAL<bool>(L, 3, false);
+
+        player->ApplyManaRegenBonus(value, apply);
+        return 0;
+    }
+
+    /**
+     * The [Player] applies/removes a health-regeneration bonus (attune 46).
+     *
+     * @param int value : The health regeneration value to apply
+     * @param bool apply = false : Whether the value should be applied or removed
+     */
+    int ApplyHealthRegen(lua_State* L, Player* player)
+    {
+        int value  = ALE::CHECKVAL<int>(L, 2);
+        bool apply = ALE::CHECKVAL<bool>(L, 3, false);
+
+        player->ApplyHealthRegenBonus(value, apply);
+        return 0;
+    }
+
+    /**
+     * The [Player] applies/removes a spell-penetration bonus (attune 47).
+     *
+     * @param int value : The spell penetration value to apply
+     * @param bool apply = false : Whether the value should be applied or removed
+     */
+    int ApplySpellPenetration(lua_State* L, Player* player)
+    {
+        int value  = ALE::CHECKVAL<int>(L, 2);
+        bool apply = ALE::CHECKVAL<bool>(L, 3, false);
+
+        player->ApplySpellPenetrationBonus(value, apply);
+        return 0;
+    }
+
+    /**
+     * The [Player] applies/removes a shield block value bonus (attune 48).
+     *
+     * @param int value : The shield block value to apply
+     * @param bool apply = false : Whether the value should be applied or removed
+     */
+    int ApplyShieldBlockValue(lua_State* L, Player* player)
+    {
+        int value  = ALE::CHECKVAL<int>(L, 2);
+        bool apply = ALE::CHECKVAL<bool>(L, 3, false);
+
+        player->HandleBaseModFlatValue(SHIELD_BLOCK_VALUE, float(value), apply);
+        return 0;
+    }
+
     /*int BindToInstance(lua_State* L, Player* player)
     {
     player->BindToInstance();
